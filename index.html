@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Korea Travel Calculator: Trip Budget, Tax Refund &amp; T-money vs Climate Card</title>
-<meta name="description" content="Free Korea travel calculators: convert your currency and plan a daily budget by travel style, estimate your Korean VAT tax refund, and compare T-money with the Seoul Climate Card. Plus Seoul, Busan and Jeju guides and Incheon Airport transfer times.">
+<title>Korea Travel Calculator: Budget, Tax Refund, Transit &amp; Taxi Fare</title>
+<meta name="description" content="Free Korea travel calculators: convert your currency and plan a daily budget by travel style, estimate your Korean VAT tax refund, compare T-money with the Seoul Climate Card, and price a Seoul taxi ride or the whole Incheon Airport transfer for your party. Plus Seoul, Busan and Jeju guides.">
 <link rel="canonical" href="https://calc.seoulhangang.com/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0b3d4d">
@@ -12,18 +12,18 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Korea Travel Tools">
-<meta property="og:title" content="Korea Travel Calculator: Trip Budget, Tax Refund &amp; Transit Pass">
-<meta property="og:description" content="Two free calculators for a Korea trip: a currency converter with a daily budget by travel style, and a VAT refund plus T-money vs Climate Card comparison. With Seoul, Busan and Jeju guides.">
+<meta property="og:title" content="Korea Travel Calculator: Budget, Tax Refund, Transit Pass &amp; Taxi Fare">
+<meta property="og:description" content="Three free calculators for a Korea trip: a currency converter with a daily budget by travel style, a VAT refund and T-money vs Climate Card check, and a Seoul taxi fare plus Incheon Airport transfer comparison. With Seoul, Busan and Jeju guides.">
 <meta property="og:url" content="https://calc.seoulhangang.com/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Korea Travel Calculator: Budget, Tax Refund &amp; Transit Pass">
-<meta name="twitter:description" content="Plan a Korea trip in one page: budget by travel style, VAT refund estimate, and T-money vs Seoul Climate Card.">
+<meta name="twitter:title" content="Korea Travel Calculator: Budget, Tax Refund, Transit Pass &amp; Taxi Fare">
+<meta name="twitter:description" content="Plan a Korea trip in one page: budget by travel style, VAT refund estimate, T-money vs Seoul Climate Card, and what a taxi or the airport train costs for your party.">
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5856913807825928" crossorigin="anonymous"></script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Korea Travel Calculator","url":"https://calc.seoulhangang.com/","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","description":"A free tool that converts a travel currency into Korean won, builds a daily Korea trip budget by travel style, estimates the VAT tax refund on shopping, and compares T-money with the Seoul Climate Card short-term pass.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Korea Travel Tools","url":"https://travel.seoulhangang.com/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Korea Travel Calculator","url":"https://calc.seoulhangang.com/","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","description":"A free tool that converts a travel currency into Korean won, builds a daily Korea trip budget by travel style, estimates the VAT tax refund on shopping, compares T-money with the Seoul Climate Card short-term pass, and estimates Seoul taxi fares and Incheon Airport transfer costs for a party of up to four.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Korea Travel Tools","url":"https://travel.seoulhangang.com/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -80,7 +80,7 @@ h1{font-size:clamp(1.7rem,5.2vw,2.45rem);line-height:1.18;margin:0 0 14px;letter
 .chips li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#eaf4f7;border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:600}
 
 /* tabs */
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-30px 0 22px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:-30px 0 22px}
 .tab{
   appearance:none;border:2px solid var(--line);background:#fff;color:var(--navy);
   font:inherit;font-weight:800;font-size:1rem;line-height:1.25;
@@ -123,6 +123,19 @@ h4{font-size:1rem;margin:18px 0 6px}
 .input-row input::placeholder{color:#76899a;font-weight:500}
 .input-row input:focus,.input-row select:focus{border-color:#1f6fd0;outline:none;box-shadow:0 0 0 4px rgba(31,111,208,.18)}
 .unit-label{font-size:.96rem;font-weight:700;color:var(--muted);min-width:52px;white-space:nowrap}
+.slider-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.slider-row input[type="range"]{flex:1 1 260px;min-width:0;height:44px;margin:0;accent-color:#0b3d4d;cursor:pointer}
+.slider-row .slider-num{flex:0 0 150px;max-width:180px}
+.slider-row .slider-num input{font-size:1.25rem;padding:9px 11px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.preset{
+  appearance:none;border:2px solid var(--line);background:#fff;color:var(--navy);
+  font:inherit;font-weight:700;font-size:.9rem;line-height:1.25;text-align:left;
+  padding:10px 13px;min-height:52px;border-radius:10px;cursor:pointer;
+}
+.preset small{display:block;font-weight:600;font-size:.78rem;color:var(--muted);margin-top:2px}
+.preset:hover{border-color:#7d9aa8;background:var(--blue-soft)}
+.preset[aria-pressed="true"]{border-color:var(--navy);background:var(--blue-soft)}
 
 /* results */
 .results{margin:18px 0 0}
@@ -204,12 +217,12 @@ details .body p:last-child{margin:0}
 <header class="site-head">
   <div class="wrap">
     <p class="brand"><span class="dot" aria-hidden="true"></span>Korea Travel Tools</p>
-    <h1>Korea Travel Calculator: budget, tax refund and transit pass in one page</h1>
-    <p class="sub">Two free calculators for a trip to Korea. Work out what your money buys in won, how much of your shopping tax comes back, and whether a T-money card or a Climate Card short-term pass is cheaper for your stay.</p>
+    <h1>Korea Travel Calculator: budget, tax refund, transit and taxi fare in one page</h1>
+    <p class="sub">Three free calculators for a trip to Korea. Work out what your money buys in won, how much of your shopping tax comes back, whether a T-money card or a Climate Card pass is cheaper, and what a taxi or the airport train costs for your party.</p>
     <ul class="chips">
       <li>No sign-in</li>
       <li>Nothing you type leaves your browser</li>
-      <li>Rates &amp; fares checked 26 November 2026</li>
+      <li>Rates &amp; fares checked 30 November 2026</li>
     </ul>
   </div>
 </header>
@@ -224,6 +237,10 @@ details .body p:last-child{margin:0}
     <button class="tab" id="tab-transit" role="tab" aria-selected="false" aria-controls="panel-transit" tabindex="-1">
       Tax Refund &amp; Transit Pass
       <small>VAT refund, T-money vs Climate Card</small>
+    </button>
+    <button class="tab" id="tab-taxi" role="tab" aria-selected="false" aria-controls="panel-taxi" tabindex="-1">
+      Taxi Fare &amp; Airport Transfer
+      <small>Seoul meter, train vs bus vs taxi</small>
     </button>
   </div>
 
@@ -367,6 +384,85 @@ details .body p:last-child{margin:0}
       </div>
     </form>
     <div class="results" id="transit-result" aria-live="polite"></div>
+  </section>
+
+  <!-- ================= TAB 3 ================= -->
+  <section class="card" id="panel-taxi" role="tabpanel" aria-labelledby="tab-taxi" tabindex="0" hidden>
+    <p class="eyebrow">Calculator 3</p>
+    <h2>Taxi fare &amp; airport transfer</h2>
+    <p class="panel-lede">Seoul taxi fares follow a published meter: a base fare, a step for every 131 metres, and a higher band at night. Set your ride, then compare it with the train and the limousine bus from Incheon Airport for your party size.</p>
+
+    <h3>A. Seoul taxi fare estimate</h3>
+    <form id="taxi-form" novalidate>
+      <div class="field">
+        <label for="tx-km">Distance of the ride</label>
+        <div class="slider-row">
+          <input id="tx-km" type="range" min="1" max="60" step="1" value="10" aria-describedby="tx-km-hint">
+          <div class="input-row slider-num">
+            <input id="tx-km-num" type="number" inputmode="decimal" min="1" max="60" step="0.5" value="10" aria-label="Distance in kilometres">
+            <span class="unit-label">km</span>
+          </div>
+        </div>
+        <span class="hint" id="tx-km-hint">Road distance, door to door. The meter counts distance, and below 15.7 km/h it counts time as well.</span>
+      </div>
+
+      <div class="presets" role="group" aria-label="Popular rides">
+        <button type="button" class="preset" data-km="60" data-toll="3200" aria-pressed="false">Incheon T1 → Seoul Station<small>60 km · +₩3,200 toll</small></button>
+        <button type="button" class="preset" data-km="52" data-toll="3200" aria-pressed="false">Incheon T1 → Hongdae<small>52 km · +₩3,200 toll</small></button>
+        <button type="button" class="preset" data-km="62" data-toll="3200" aria-pressed="false">Incheon T1 → Myeongdong / Gangnam<small>62 km · +₩3,200 toll</small></button>
+        <button type="button" class="preset" data-km="6" data-toll="0" aria-pressed="false">Myeongdong → Hongdae<small>6 km · city ride</small></button>
+      </div>
+
+      <div class="field">
+        <span class="group-label" id="tx-vehicle-label">Taxi type</span>
+        <div class="seg-group" role="group" aria-labelledby="tx-vehicle-label">
+          <button type="button" class="seg" data-taxi-vehicle="standard" aria-pressed="true">Standard taxi</button>
+          <button type="button" class="seg" data-taxi-vehicle="deluxe" aria-pressed="false">Deluxe / Jumbo</button>
+        </div>
+        <span class="hint" id="tx-vehicle-hint">Standard (중형) seats 4 and runs on the ₩4,800 meter. Deluxe (모범) and Jumbo cabs start at ₩7,000 for 3 km and cost about twice as much per kilometre.</span>
+      </div>
+
+      <div class="field">
+        <span class="group-label" id="tx-band-label">Time you pay</span>
+        <div class="seg-group" role="group" aria-labelledby="tx-band-label">
+          <button type="button" class="seg" data-taxi-band="day" aria-pressed="true">Daytime 04–22</button>
+          <button type="button" class="seg" data-taxi-band="night" aria-pressed="false">+20% 22–23, 02–04</button>
+          <button type="button" class="seg" data-taxi-band="peak" aria-pressed="false">+40% 23–02</button>
+        </div>
+        <span class="hint" id="tx-band-hint">Night surcharges start at 22:00, not midnight. The higher band is already inside the meter, so do not add another 20% on top.</span>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="tx-toll">Tolls on this route (optional)</label>
+          <div class="input-row">
+            <input id="tx-toll" type="number" inputmode="numeric" min="0" step="100" value="0">
+            <span class="unit-label">KRW</span>
+          </div>
+          <span class="hint">Incheon Airport Expressway (Yeongjong Bridge): ₩3,200 one way for a car since October 2023, paid by the passenger on top of the meter.</span>
+        </div>
+        <div class="field">
+          <label for="tx-people">Travellers sharing the taxi</label>
+          <div class="input-row">
+            <input id="tx-people" type="number" inputmode="numeric" min="1" max="4" step="1" value="2">
+            <span class="unit-label">people</span>
+          </div>
+          <span class="hint">A standard taxi seats 4 passengers; a Jumbo up to 9. The same number drives the comparison below.</span>
+        </div>
+      </div>
+    </form>
+    <div class="results" id="taxi-result" aria-live="polite"></div>
+
+    <h3>B. Incheon Airport → Seoul: every option for your party</h3>
+    <p class="panel-lede" style="margin-bottom:14px">Fares per person, checked November 2026. The taxi line is the T1 run (60 km, 62 km from T2) with the taxi type and time band set above, toll included.</p>
+    <div class="field">
+      <span class="group-label" id="tx-term-label">Arrival terminal</span>
+      <div class="seg-group" role="group" aria-labelledby="tx-term-label">
+        <button type="button" class="seg" data-terminal="T1" aria-pressed="true">Terminal 1</button>
+        <button type="button" class="seg" data-terminal="T2" aria-pressed="false">Terminal 2</button>
+      </div>
+    </div>
+    <div class="results" id="transfer-result" aria-live="polite"></div>
   </section>
 
   <!-- ============ AD SLOT 1 (middle of content) ============ -->
@@ -526,6 +622,7 @@ details .body p:last-child{margin:0}
     <h2 id="about-title">About these numbers</h2>
     <p>Every figure here is an estimate for planning, not a quote. Exchange rates are mid-market rates of 25 November 2026 and your bank will add a margin. Budget rates are typical 2026 mid-range prices in Seoul, with Busan and Jeju slightly cheaper for hotels and slightly dearer for transport. Tax refund amounts follow the published bracket table of Global Tax Free, one of Korea's refund operators; another operator, or the slip at the counter, can differ by a few thousand won.</p>
     <p>Transit fares are Seoul Metropolitan Government fares as of 2026: subway 1,550 won by card, bus 1,500 won, transfers free within 30 minutes (60 minutes between 21:00 and 07:00), up to five rides per journey. The Climate Card 30-day pass stopped on 30 September 2026, so this page compares the 1, 2, 3, 5 and 7-day short-term passes that are on sale now.</p>
+    <p>Taxi numbers follow the Seoul taxi meter in force since 1 February 2023 and unchanged on the city's fare page revised 14 October 2026: a standard taxi is 4,800 won to 1.6 km, then 100 won per 131 m (and per 30 seconds below 15.7 km/h), with 5,800 won and 120 won steps from 22:00 to 23:00 and 02:00 to 04:00, and 6,700 won and 140 won steps from 23:00 to 02:00. A deluxe or Jumbo taxi is 7,000 won to 3 km, then 200 won per 151 m, and 20% more from 22:00 to 04:00. The estimate leaves out waiting time in heavy traffic and the extra charged by some apps for a call, and the Incheon Airport tolls are added separately at 3,200 won one way.</p>
     <p><strong>Privacy.</strong> No name, email or account is asked for anywhere on this page. What you type is calculated inside your browser and is not sent anywhere or stored. The page shows Google ads, which may use cookies to choose them; you can review or switch off personalised advertising at <a href="https://myadcenter.google.com/" rel="noopener" target="_blank">Google My Ad Center</a>. See the <a href="/privacy.html">privacy policy</a> for the details.</p>
   </section>
 
@@ -534,7 +631,7 @@ details .body p:last-child{margin:0}
 <footer class="site-foot">
   <div class="wrap">
     <p><strong>Korea Travel Tools</strong> — calculators and practical guides for a trip to Korea.</p>
-    <p>Fares, rules and rates last checked: 26 November 2026.</p>
+    <p>Fares, rules and rates last checked: 30 November 2026.</p>
     <p><a href="/privacy.html">Privacy Policy</a> &middot; <a href="https://travel.seoulhangang.com/" rel="noopener">Travel Korea Picks</a></p>
     <p>Part of the <a href="https://travel.seoulhangang.com/" rel="noopener">seoulhangang.com</a> network. &copy; 2026 Korea Travel Tools. All rights reserved.</p>
   </div>
@@ -796,6 +893,130 @@ var KTravel = (function () {
     };
   }
 
+  /* ---------- taxi ---------- */
+  /* Seoul Metropolitan Government published meter, effective 1 Feb 2023, page revised 14 Oct 2026.
+     Standard: 4,800 won to 1.6 km, then 100 won / 131 m, 100 won / 30 s. Night 22-23 & 02-04: 5,800 / 120. 23-02: 6,700 / 140.
+     Deluxe and Jumbo: 7,000 won to 3 km, then 200 won / 151 m, 200 won / 36 s; 20% at night 22-04 (8,400 / 240). */
+  var TAXI = {
+    standard: {
+      label: 'Standard taxi',
+      seats: 4,
+      day: { base: 4800, included: 1.6, metres: 131, step: 100 },
+      night: { base: 5800, included: 1.6, metres: 131, step: 120 },
+      peak: { base: 6700, included: 1.6, metres: 131, step: 140 }
+    },
+    deluxe: {
+      label: 'Deluxe / Jumbo',
+      seats: 9,
+      day: { base: 7000, included: 3, metres: 151, step: 200 },
+      night: { base: 8400, included: 3, metres: 151, step: 240 },
+      peak: { base: 8400, included: 3, metres: 151, step: 240 }
+    }
+  };
+  var BANDS = {
+    day: { label: 'Daytime, 04:00–22:00', short: 'daytime', surcharge: 0 },
+    night: { label: 'Late night, 22:00–23:00 or 02:00–04:00 (+20%)', short: 'late night (+20%)', surcharge: 20 },
+    peak: { label: 'Peak night, 23:00–02:00 (+40%)', short: 'peak night (+40%)', surcharge: 40 }
+  };
+  var AIRPORT_TOLL = 3200;
+  var AIRPORT_KM = { T1: 60, T2: 62 };
+  var AREX_ALLSTOP = { T1: 4750, T2: 5350 };
+  var AREX_EXPRESS = 13000;
+  var LIMOUSINE = 17000;
+  var LIMOUSINE_DELUXE = 18000;
+
+  function validVehicle(v) { return TAXI[v] ? v : 'standard'; }
+  function validBand(b) { return BANDS[b] ? b : 'day'; }
+
+  function taxiFare(vehicle, band, km) {
+    var v = validVehicle(vehicle);
+    var b = validBand(band);
+    var r = TAXI[v][b];
+    var distance = Math.max(0, km || 0);
+    var chargeable = Math.max(0, distance * 1000 - r.included * 1000);
+    var steps = Math.ceil(chargeable / r.metres);
+    var distanceCharge = steps * r.step;
+    return {
+      vehicle: v,
+      band: b,
+      rate: r,
+      km: distance,
+      steps: steps,
+      base: r.base,
+      distanceCharge: distanceCharge,
+      fare: r.base + distanceCharge
+    };
+  }
+
+  function taxi(vehicle, band, km, toll, people) {
+    var t = taxiFare(vehicle, band, km);
+    var tollAmount = Math.max(0, Math.round(toll || 0));
+    var party = Math.min(4, Math.max(1, Math.floor(people || 1)));
+    var total = t.fare + tollAmount;
+    return {
+      vehicle: t.vehicle,
+      band: t.band,
+      rate: t.rate,
+      km: t.km,
+      steps: t.steps,
+      base: t.base,
+      distanceCharge: t.distanceCharge,
+      fare: t.fare,
+      toll: tollAmount,
+      total: total,
+      people: party,
+      perPerson: Math.round(total / party / 10) * 10
+    };
+  }
+
+  /* Incheon Airport to Seoul, per-person fares plus the taxi run, for a party of 1 to 4. */
+  function transfer(people, terminal, vehicle, band) {
+    var party = Math.min(4, Math.max(1, Math.floor(people || 1)));
+    var term = terminal === 'T2' ? 'T2' : 'T1';
+    var km = AIRPORT_KM[term];
+    var tx = taxi(vehicle, band, km, AIRPORT_TOLL, party);
+    var allstop = AREX_ALLSTOP[term];
+    var rows = [
+      {
+        key: 'express', label: 'AREX Express (non-stop)', perPerson: AREX_EXPRESS,
+        total: AREX_EXPRESS * party, time: term === 'T2' ? '51 min' : '43 min',
+        note: 'Reserved seat, no stops. Goes to Seoul Station only.'
+      },
+      {
+        key: 'allstop', label: 'AREX all-stop train', perPerson: allstop,
+        total: allstop * party, time: term === 'T2' ? '66 min' : '59 min',
+        note: 'Cheapest rail option, and direct to Hongdae. Needs a T-money card.'
+      },
+      {
+        key: 'bus', label: 'Airport limousine bus', perPerson: LIMOUSINE,
+        total: LIMOUSINE * party, time: '60–90 min',
+        note: '₩18,000 on the deluxe bus. The driver loads the bags.'
+      },
+      {
+        key: 'taxi', label: 'Taxi + tolls', perPerson: Math.round(tx.total / party / 10) * 10,
+        total: tx.total, time: '50–80 min', taxi: true,
+        note: 'Meter for ' + km + ' km plus the ₩3,200 toll, split ' + party + ' ways.'
+      }
+    ];
+    var cheapest = rows[0];
+    rows.forEach(function (r) { if (r.total < cheapest.total) cheapest = r; });
+    var beats = {};
+    rows.forEach(function (r) {
+      if (r.taxi) return;
+      beats[r.key] = Math.floor(tx.total / r.perPerson) + 1;
+    });
+    return {
+      people: party,
+      terminal: term,
+      km: km,
+      taxi: tx,
+      rows: rows,
+      cheapestKey: cheapest.key,
+      taxiIsCheapest: cheapest.key === 'taxi',
+      beats: beats
+    };
+  }
+
   return {
     RATES: RATES,
     RATE_DATE: RATE_DATE,
@@ -811,7 +1032,13 @@ var KTravel = (function () {
     refund: refund,
     tmoneyCost: tmoneyCost,
     bestPassPlan: bestPassPlan,
-    transit: transit
+    transit: transit,
+    TAXI: TAXI,
+    BANDS: BANDS,
+    AIRPORT_TOLL: AIRPORT_TOLL,
+    taxiFare: taxiFare,
+    taxi: taxi,
+    transfer: transfer
   };
 })();
 if (typeof module !== 'undefined' && module.exports) { module.exports = KTravel; }
@@ -861,8 +1088,8 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = KTravel;
   }
 
   /* ---------- tabs ---------- */
-  var tabs = [$('tab-budget'), $('tab-transit')];
-  var panels = [$('panel-budget'), $('panel-transit')];
+  var tabs = [$('tab-budget'), $('tab-transit'), $('tab-taxi')];
+  var panels = [$('panel-budget'), $('panel-transit'), $('panel-taxi')];
   function selectTab(index) {
     tabs.forEach(function (t, i) {
       var on = i === index;
@@ -880,7 +1107,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = KTravel;
       if (next !== null) { e.preventDefault(); selectTab(next); tabs[next].focus(); }
     });
   });
-  var initial = (typeof location !== 'undefined' && /tab=transit/.test(location.hash || location.search)) ? 1 : 0;
+  var initial = (typeof location !== 'undefined' && /tab=taxi/.test(location.hash || location.search)) ? 2 : ((typeof location !== 'undefined' && /tab=transit/.test(location.hash || location.search)) ? 1 : 0);
   selectTab(initial);
 
   /* ---------- currency quick convert ---------- */
@@ -1089,6 +1316,191 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = KTravel;
 
   [trDays, trTrips].forEach(function (el) { el.addEventListener('input', renderTransit); });
   renderTransit();
+
+  /* ---------- taxi fare ---------- */
+  var txKm = $('tx-km'), txKmNum = $('tx-km-num'), txToll = $('tx-toll'), txPeople = $('tx-people');
+  var taxiOut = $('taxi-result'), transferOut = $('transfer-result');
+  var taxiVehicle = 'standard', taxiBand = 'day', terminal = 'T1';
+
+  function partySize() {
+    return Math.min(4, Math.max(1, Math.round(readNum(txPeople, 1))));
+  }
+  function yourRate() {
+    var cur = budCur.value;
+    return { cur: cur, rate: readNum(budRate, KTravel.RATES[cur]) };
+  }
+
+  function renderTaxi() {
+    var km = Math.min(60, Math.max(1, readNum(txKmNum, 10)));
+    var t = KTravel.taxi(taxiVehicle, taxiBand, km, readNum(txToll, 0), partySize());
+    var c = yourRate();
+    var rate = t.rate;
+    var html = '';
+
+    html += '<div class="result-top">';
+    html += '<div class="stat"><p class="k">Estimated fare, ' + t.km + ' km' + (t.toll > 0 ? ' + tolls' : '') + '</p>';
+    html += '<p class="v">' + money(t.total) + '</p>';
+    html += '<p class="s">≈ ' + foreign(KTravel.toForeign(t.total, c.rate), c.cur) + ' at your rate</p></div>';
+    html += '<div class="stat"><p class="k">Per person, split ' + t.people + ' way' + (t.people === 1 ? '' : 's') + '</p>';
+    html += '<p class="v">' + money(t.perPerson) + '</p>';
+    html += '<p class="s">≈ ' + foreign(KTravel.toForeign(t.perPerson, c.rate), c.cur) + ' · ' + esc(KTravel.TAXI[t.vehicle].label + ', ' + KTravel.BANDS[t.band].short) + '</p></div>';
+    html += '</div>';
+
+    html += '<div class="table-wrap"><table><caption>How the meter adds up</caption>';
+    html += '<thead><tr><th scope="col">Line</th><th scope="col" class="num">KRW</th></tr></thead><tbody>';
+    html += '<tr><th scope="row">Base fare, first ' + rate.included + ' km</th><td class="num">' + money(t.base) + '</td></tr>';
+    html += '<tr><th scope="row">Distance charge: ' + intFmt(t.steps) + ' × ' + money(rate.step) + ' per ' + rate.metres + ' m</th><td class="num">' + money(t.distanceCharge) + '</td></tr>';
+    if (t.toll > 0) {
+      html += '<tr><th scope="row">Tolls paid by the passenger</th><td class="num">' + money(t.toll) + '</td></tr>';
+    }
+    html += '</tbody><tfoot><tr><th scope="row">Total' + (t.toll > 0 ? ' with tolls' : '') + '</th><td class="num">' + money(t.total) + '</td></tr></tfoot></table></div>';
+
+    html += '<div class="note ' + (t.people >= 3 && t.km >= 40 ? 'good' : '') + '"><p><strong>Our read:</strong> ';
+    if (t.km >= 40) {
+      html += 'for ' + t.people + (t.people === 1 ? ' traveller' : ' travellers') + ' this airport run is ' + money(t.perPerson) + ' each, ' + money(t.total) + ' in total. ';
+      html += t.people >= 3 ? 'That is already bus money or less, and the cab goes straight to the hotel door.' : 'Split more ways and it gets closer to the airport train; alone, the train is cheaper.';
+    } else {
+      html += 'at ' + t.km + ' km the meter lands at ' + money(t.fare) + '. ';
+      html += t.km <= 3 ? 'Short hops like this usually end at the base fare or a little over.' : 'Most city rides of this length finish within a few hundred won of this figure.';
+    }
+    html += '</p>';
+    html += '<p>The meter also adds ' + money(rate.step) + ' for every 30 seconds crawling below 15.7 km/h, so heavy traffic pushes the bill up by about ₩2,000 per 10 minutes stuck. The final fare is rounded to the nearest ₩10.</p>';
+    if (t.vehicle === 'deluxe' && t.band === 'peak') {
+      html += '<p>Deluxe and Jumbo taxis have a single night band, +20% from 22:00 to 04:00, so 23:00–02:00 costs the same as the +20% band.</p>';
+    }
+    if (t.people >= 4) {
+      html += '<p>A standard taxi takes 4 passengers; for five or more, book a Jumbo (up to 9).</p>';
+    }
+    html += '<p class="footnote" style="margin:0">Seoul Metropolitan Government fare table, meter in force since 1 February 2023 and unchanged as of 30 November 2026. Night bands: +20% 22:00–23:00 and 02:00–04:00, +40% 23:00–02:00. No out-of-city surcharge applies to Incheon Airport, which is inside the Seoul taxi business area.</p></div>';
+
+    taxiOut.innerHTML = html;
+  }
+
+  function renderTransfer() {
+    var n = partySize();
+    var tr = KTravel.transfer(n, terminal, taxiVehicle, taxiBand);
+    var html = '';
+    var cheapest = tr.rows.filter(function (r) { return r.key === tr.cheapestKey; })[0];
+
+    html += '<div class="result-top">';
+    html += '<div class="stat"><p class="k">Cheapest for ' + n + (n === 1 ? ' traveller' : ' travellers') + '</p>';
+    html += '<p class="v">' + money(cheapest.total) + '</p>';
+    html += '<p class="s">' + esc(cheapest.label) + ' · ' + money(cheapest.perPerson) + ' each</p></div>';
+    html += '<div class="stat"><p class="k">Taxi, split ' + n + ' way' + (n === 1 ? '' : 's') + '</p>';
+    html += '<p class="v">' + money(tr.taxi.perPerson) + '</p>';
+    html += '<p class="s">' + money(tr.taxi.total) + ' total · door to door</p></div>';
+    html += '</div>';
+
+    html += '<div class="note ' + (tr.taxiIsCheapest ? 'good' : '') + '">';
+    html += '<p><strong>With ' + n + (n === 1 ? ' traveller' : ' travellers') + ':</strong> ' + esc(cheapest.label) + ' is the cheapest way in, at ' + money(cheapest.total) + ' in total (' + money(cheapest.perPerson) + ' each).</p>';
+    if (tr.taxiIsCheapest) {
+      html += '<p>The taxi takes it at this party size: ' + money(tr.taxi.total) + ' all in, ' + money(tr.taxi.perPerson) + ' each, with no transfer and no luggage walk.</p>';
+    } else {
+      html += '<p>The taxi comes to ' + money(tr.taxi.total) + ' (' + money(tr.taxi.perPerson) + ' each). ';
+      html += 'It is cheaper than the limousine bus from ' + tr.beats.bus + ' travellers';
+      if (tr.beats.express <= 4) {
+        html += ', and cheaper than the AREX Express from ' + tr.beats.express + '.';
+      } else {
+        html += ', but it never beats the AREX Express for a party of four or fewer.';
+      }
+      html += '</p>';
+    }
+    html += '</div>';
+
+    html += '<div class="table-wrap"><table><caption>Incheon Airport → Seoul, ' + n + (n === 1 ? ' traveller' : ' travellers') + ', ' + (terminal === 'T2' ? 'Terminal 2' : 'Terminal 1') + '</caption>';
+    html += '<thead><tr><th scope="col">Option</th><th scope="col" class="num">Each</th><th scope="col" class="num">Total</th><th scope="col">Time</th><th scope="col">The catch</th></tr></thead><tbody>';
+    tr.rows.forEach(function (r) {
+      html += '<tr><th scope="row">' + esc(r.label) + (r.key === tr.cheapestKey ? ' <span class="tag best">Cheapest</span>' : '') + '</th>';
+      html += '<td class="num">' + money(r.perPerson) + '</td><td class="num">' + money(r.total) + '</td><td>' + esc(r.time) + '</td><td>' + esc(r.note) + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+
+    html += '<div class="note"><p><strong>Before you decide:</strong> the limousine bus and the taxi both fight the same traffic, so 60–90 minutes is normal at rush hour. A standard taxi carries 4 passengers and three or four large suitcases; a Jumbo or a pre-booked international taxi (a flat ₩70,000–95,000 by zone) is the usual answer for a family with more bags.</p>';
+    html += '<p>The all-stop train is the cheapest per person at any party size, but it only pays off when your hotel is near Hongdae or Seoul Station; from there a taxi to Gangnam is another ₩20,000.</p>';
+    html += '<p>Fares: AREX and Incheon Airport, checked November 2026; Seoul taxi meter as above with the ₩3,200 Yeongjong Bridge toll.</p></div>';
+
+    transferOut.innerHTML = html;
+  }
+
+  function renderBoth() {
+    renderTaxi();
+    renderTransfer();
+  }
+
+  /* distance slider and number stay in sync */
+  txKm.addEventListener('input', function () {
+    txKmNum.value = txKm.value;
+    clearPresets();
+    renderBoth();
+  });
+  txKmNum.addEventListener('input', function () {
+    var raw = readNum(txKmNum, 10);
+    var km = Math.min(60, Math.max(1, raw));
+    if (raw > 60) txKmNum.value = 60;
+    txKm.value = km;
+    clearPresets();
+    renderBoth();
+  });
+  txKmNum.addEventListener('blur', function () {
+    txKmNum.value = Math.min(60, Math.max(1, readNum(txKmNum, 10)));
+    renderBoth();
+  });
+  [txToll, txPeople].forEach(function (el) { el.addEventListener('input', renderBoth); });
+  txPeople.addEventListener('blur', function () {
+    txPeople.value = partySize();
+    renderBoth();
+  });
+
+  function clearPresets() {
+    document.querySelectorAll('.preset').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+  }
+  document.querySelectorAll('.preset').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      txKmNum.value = btn.getAttribute('data-km');
+      txKm.value = btn.getAttribute('data-km');
+      txToll.value = btn.getAttribute('data-toll');
+      clearPresets();
+      btn.setAttribute('aria-pressed', 'true');
+      renderBoth();
+    });
+  });
+
+  document.querySelectorAll('.seg[data-taxi-vehicle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      taxiVehicle = btn.getAttribute('data-taxi-vehicle');
+      document.querySelectorAll('.seg[data-taxi-vehicle]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      renderBoth();
+    });
+  });
+
+  document.querySelectorAll('.seg[data-taxi-band]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      taxiBand = btn.getAttribute('data-taxi-band');
+      document.querySelectorAll('.seg[data-taxi-band]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      renderBoth();
+    });
+  });
+
+  document.querySelectorAll('.seg[data-terminal]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      terminal = btn.getAttribute('data-terminal');
+      document.querySelectorAll('.seg[data-terminal]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      renderTransfer();
+    });
+  });
+
+  /* the taxi totals follow the currency chosen in Calculator 1 */
+  budCur.addEventListener('change', renderTaxi);
+  budRate.addEventListener('input', renderTaxi);
+
+  document.querySelectorAll('.preset')[0].setAttribute('aria-pressed', 'false');
+  renderBoth();
 })();
 </script>
 </body>
