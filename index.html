@@ -1358,7 +1358,9 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = KTravel;
     html += '<div class="note ' + (t.people >= 3 && t.km >= 40 ? 'good' : '') + '"><p><strong>Our read:</strong> ';
     if (t.km >= 40) {
       html += 'for ' + t.people + (t.people === 1 ? ' traveller' : ' travellers') + ' this airport run is ' + money(t.perPerson) + ' each, ' + money(t.total) + ' in total. ';
-      html += t.people >= 3 ? 'That is already bus money or less, and the cab goes straight to the hotel door.' : 'Split more ways and it gets closer to the airport train; alone, the train is cheaper.';
+      html += t.perPerson <= 17000
+        ? 'That is bus money or less, and the cab goes straight to the hotel door.'
+        : (t.people >= 3 ? 'That is a little over the limousine bus fare, but the cab goes straight to the hotel door.' : 'Split more ways and it gets closer to the airport train; alone, the train is cheaper.');
     } else {
       html += 'at ' + t.km + ' km the meter lands at ' + money(t.fare) + '. ';
       html += t.km <= 3 ? 'Short hops like this usually end at the base fare or a little over.' : 'Most city rides of this length finish within a few hundred won of this figure.';
@@ -1499,7 +1501,6 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = KTravel;
   budCur.addEventListener('change', renderTaxi);
   budRate.addEventListener('input', renderTaxi);
 
-  document.querySelectorAll('.preset')[0].setAttribute('aria-pressed', 'false');
   renderBoth();
 })();
 </script>
